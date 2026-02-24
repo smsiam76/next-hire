@@ -7,12 +7,17 @@ import AddJobs from "../pages/JobSeeker/AddJobs";
 import DashboardLayout from "../layout/DashboardLayout";
 import JobSeekerDashobard from "../pages/Dashboard/JobSeekerDashobard";
 import Profile from "../pages/Profile/Profile";
+import ErrorPage from "../pages/Error/ErrorPage";
+import JobDetails from "../pages/Jobs/JobDetails";
+import PrivateRoute from "./PrivateRoute";
+import JobApply from "../pages/Jobs/JobApply";
 
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <Root></Root>,
+    errorElement: <ErrorPage></ErrorPage>,
     children: [
         {
             index: true,
@@ -27,12 +32,21 @@ const router = createBrowserRouter([
             Component: SignUp,
         },
         {
-            path: "/add-jobs",
+            path: "/add-jobs", 
             element: <AddJobs></AddJobs>
+        },
+        {
+            path: "/jobs/:id",
+            element: <JobDetails></JobDetails>,
+            loader: ({params}) => fetch(`http://localhost:5000/jobs/${params.id}`)
         },
         {
             path: "/profile",
             element: <Profile></Profile>
+        },
+        {
+            path: "/job-apply/:id",
+           element: <PrivateRoute><JobApply></JobApply></PrivateRoute>
         }
     ]
   },

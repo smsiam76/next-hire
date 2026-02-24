@@ -71,9 +71,10 @@ const Navbar = () => {
                         </>
                             :
                             <>
-                                <div className='hidden md:block'>
-                                    <NavLink className='text-sm md:text-base md:border-l-1 md:border-r-1 border-secondary px-2 font-medium hover:bg-secondary hover:text-white duration-300 py-1 rounded-md' to="/sign-up">Sign Up</NavLink>
-                                    <NavLink className='text-sm md:text-base px-2 font-medium hover:bg-secondary hover:text-white duration-300 py-1 rounded-md' to="/sign-in">Sign In</NavLink>
+                                <div className='hidden md:flex gap-3 items-center'>
+                                    <Link className='block text-sm md:text-base px-2 py-1 font-medium bg-secondary text-white hover:bg-[#005F02] duration-300 rounded-md' to="/sign-up">Sign Up</Link>
+                                    <span className='block w-1 h-6 bg-secondary rounded-md'></span>
+                                    <Link className='block text-sm md:text-base px-2 py-1 font-medium hover:bg-secondary hover:text-white duration-300 rounded-md' to="/sign-in">Sign In</Link>
                                 </div>
                             </>
                     }
